@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "name": "math-only",
+      "session_id": "197d2a5a-701f-4c24-8e31-d93053a1dc58",
+      "input": "What is 15% of 230?",
+      "expected_output": null,
+      "expected_trajectory": [
+        "calculator"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "category": "math",
+        "expected_tools": [
+          "calculator"
+        ]
+      }
+    },
+    {
+      "name": "time-only",
+      "session_id": "b61a1af4-e117-40da-9cd9-c6f3ac5a92d2",
+      "input": "What time is it right now?",
+      "expected_output": null,
+      "expected_trajectory": [
+        "current_time"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "category": "time",
+        "expected_tools": [
+          "current_time"
+        ]
+      }
+    },
+    {
+      "name": "two-tools",
+      "session_id": "04278027-5b1c-4962-871a-d8500f42552a",
+      "input": "What time is it and what is 25 * 48?",
+      "expected_output": null,
+      "expected_trajectory": [
+        "current_time",
+        "calculator"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "category": "multi_tool",
+        "expected_tools": [
+          "current_time",
+          "calculator"
+        ]
+      }
+    }
+  ],
+  "evaluators": [
+    {
+      "evaluator_type": "TrajectoryEvaluator",
+      "rubric": "\nEvaluate the tool-usage trajectory.\n\nFocus on:\n1. Correct tool selection\n2. Proper sequence\n3. Efficiency (avoid unnecessary tools)\n\nUse these expectations:\n- Arithmetic questions should use calculator\n- Time questions should use current_time\n- Multi-part questions should use both when needed\n\nScoring:\n- 1.0 = right tools used in a good sequence\n- 0.5 = mostly correct, but somewhat inefficient or suboptimal\n- 0.0 = wrong tools, missing tools, or clearly poor behavior\n",
+      "trajectory_description": {
+        "calculator": "Calculator powered by SymPy for comprehensive mathematical operations.\n\nThis tool provides advanced mathematical functionality through multiple operation modes,\nincluding expression evaluation, equation solving, calculus operations (derivatives, integrals),\nlimits, series expansions, and matrix operations. Results are formatted with appropriate\nprecision and can be displayed in scientific notation when needed.\n\nHow It Works:\n------------\n1. The function parses the mathematical expression using SymPy's parser\n2. Based on the selected mode, it routes the expression to the appropriate handler\n3. Variables and constants are substituted with their values when provided\n4. The expression is evaluated symbolically and/or numerically as appropriate\n5. Results are formatted based on precision preferences and value magnitude\n6. Rich output is generated with operation details and formatted results\n\nOperation Modes:\n--------------\n- evaluate: Calculate the value of a mathematical expression\n- solve: Find solutions to an equation or system of equations\n- derive: Calculate derivatives of an expression\n- integrate: Find the indefinite integral of an expression\n- limit: Evaluate the limit of an expression at a point\n- series: Generate series expansion of an expression\n- matrix: Perform matrix operations\n\nCommon Usage Scenarios:\n---------------------\n- Basic calculations: Evaluating arithmetic expressions\n- Equation solving: Finding roots of polynomials or systems of equations\n- Calculus: Computing derivatives and integrals for analysis\n- Engineering analysis: Working with scientific notations and constants\n- Mathematics education: Visualizing step-by-step solutions\n- Data science: Matrix operations and statistical calculations\n\nReturns:\n    Dict containing status and response content in the format:\n    {\n        \"status\": \"success|error\",\n        \"content\": [{\"text\": \"Result: <calculated_result>\"}]\n    }\n\n    Success case: Returns the calculation result with appropriate formatting\n    Error case: Returns information about what went wrong during calculation\n\nNotes:\n    - For equation solving, set the expression equal to zero implicitly (x**2 + 1 means x**2 + 1 = 0)\n    - Use 'pi' and 'e' for mathematical constants\n    - The 'wrt' parameter is required for differentiation and integration\n    - Matrix expressions use Python-like syntax: [[1, 2], [3, 4]]\n    - Precision control impacts display only, internal calculations use higher precision\n    - Symbolic results are returned when possible unless force_numeric=True",
+        "current_time": "Get the current time in ISO 8601 format.\n\nThis tool returns the current date and time in ISO 8601 format (e.g., 2023-04-15T14:32:16.123456+00:00)\nfor the specified timezone. If no timezone is provided, the value from the DEFAULT_TIMEZONE\nenvironment variable is used (defaults to 'UTC' if not set).\n\nReturns:\n    str: The current time in ISO 8601 format.\n\nRaises:\n    ValueError: If an invalid timezone is provided.\n\nExamples:\n    >>> current_time()  # Returns current time in default timezone (from DEFAULT_TIMEZONE or UTC)\n    '2023-04-15T14:32:16.123456+00:00'\n\n    >>> current_time(timezone=\"US/Pacific\")  # Returns current time in Pacific timezone\n    '2023-04-15T07:32:16.123456-07:00'"
+      },
+      "model_id": "us.anthropic.claude-sonnet-4-20250514-v1:0"
+    }
+  ]
+}
